@@ -40,7 +40,7 @@ DataNative/
 │   │   │   └── CloudNative.ApiService/       # Core REST API service
 │   │   ├── Translation/                   # Translation domain
 │   │   │   └── CloudNative.TranslationApi/   # Translation API service
-│   │   ├── Accounting/                    # Clean Architecture (API/Application/Domain/Infrastructure)
+│   │   ├── Finance/                    # Clean Architecture (API/Application/Domain/Infrastructure)
 │   │   ├── AI/                            # Clean Architecture (API/Application/Domain/Infrastructure)
 │   │   ├── HR/                            # Clean Architecture (API/Application/Domain/Infrastructure)
 │   │   ├── Inventory/                     # Clean Architecture (API/Application/Domain/Infrastructure)

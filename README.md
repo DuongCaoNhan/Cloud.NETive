@@ -10,7 +10,7 @@ A production-ready **.NET 10 + .NET Aspire 13** solution template demonstrating 
 |---------|---------|-------------|
 | `CloudNative.TranslationApi` | **No DDD** | Single `Program.cs`, no layers — illustrates when DDD is overkill |
 | `CloudNative.AIService` | **Pragmatic DDD** | Minimal APIs, direct DbContext, Rich Model lite, vector embedding (SQL Server 2025) |
-| `CloudNative.AccountingService` | **Pure DDD** | Private setters, Value Objects (`Money`), Domain Events, MediatR CQRS, FluentValidation pipeline |
+| `CloudNative.FinanceService` | **Pure DDD** | Private setters, Value Objects (`Money`), Domain Events, MediatR CQRS, FluentValidation pipeline |
 
 > The three services form a deliberate spectrum: **No DDD → Pragmatic DDD → Pure DDD** — choose the right weight for each domain.
 
@@ -81,12 +81,12 @@ Cloud.NETive/
 │   ├── Services/
 │   │   ├── Translation/
 │   │   │   └── CloudNative.TranslationApi/            # ★ No DDD — flat Minimal API
-│   │   ├── Accounting/
-│   │   │   └── CloudNative.AccountingService/
-│   │   │       ├── CloudNative.AccountingService.API/           # Controllers → IMediator only
-│   │   │       ├── CloudNative.AccountingService.Application/   # Commands, Queries, DTOs, Validators
-│   │   │       ├── CloudNative.AccountingService.Domain/        # Entities, Value Objects, Events
-│   │   │       └── CloudNative.AccountingService.Infrastructure/ # EF Core, Repository impl
+│   │   ├── Finance/
+│   │   │   └── CloudNative.FinanceService/
+│   │   │       ├── CloudNative.FinanceService.API/           # Controllers → IMediator only
+│   │   │       ├── CloudNative.FinanceService.Application/   # Commands, Queries, DTOs, Validators
+│   │   │       ├── CloudNative.FinanceService.Domain/        # Entities, Value Objects, Events
+│   │   │       └── CloudNative.FinanceService.Infrastructure/ # EF Core, Repository impl
 │   │   ├── AI/
 │   │   │   └── CloudNative.AIService/
 │   │   │       ├── CloudNative.AIService.API/           # Minimal API endpoints
@@ -122,7 +122,7 @@ Services registered in `CloudNative.AppHost`:
 WebFrontend (Blazor)
     └── Gateway (YARP)
             ├── TranslationApi
-            ├── AccountingService
+            ├── FinanceService
             └── AIService
 
 Agent.Orchestrator
@@ -164,27 +164,27 @@ API/
   Program.cs               3 lines
 ```
 
-### Pure DDD — `CloudNative.AccountingService`
+### Pure DDD — `CloudNative.FinanceService`
 
 ```
 Domain/
   Entities/     Private setters, factory methods, business invariants enforced in entity
   ValueObjects/ Money (immutable, structural equality)
-  Events/       IDomainEvent, AccountingItemCreatedDomainEvent
-  Exceptions/   AccountingDomainException
-  Repositories/ IAccountingRepository (interface only — no EF references)
+  Events/       IDomainEvent, FinanceItemCreatedDomainEvent
+  Exceptions/   FinanceDomainException
+  Repositories/ IFinanceRepository (interface only — no EF references)
 
 Application/
-  Commands/     CreateAccountingItemCommand + Handler (MediatR)
-  Queries/      GetAccountingItemQuery + Handler
+  Commands/     CreateFinanceItemCommand + Handler (MediatR)
+  Queries/      GetFinanceItemQuery + Handler
   Behaviours/   ValidationBehavior (FluentValidation MediatR pipeline)
-  DTOs/         AccountingItemDto — API layer never touches Domain Entities
+  DTOs/         FinanceItemDto — API layer never touches Domain Entities
 
 Infrastructure/
   Persistence/  EF Core DbContext, IEntityTypeConfiguration, Repository implementation
 
 API/
-  Controllers/  AccountingController — calls IMediator only, zero business logic
+  Controllers/  FinanceController — calls IMediator only, zero business logic
 ```
 
 ---
@@ -195,7 +195,7 @@ API/
 |-------|-----------|-------|
 | Orchestration | .NET Aspire 13 | Service discovery, dashboard, health monitoring |
 | API Gateway | YARP | Single ingress, routes to all downstream services |
-| Pure DDD | Clean Architecture + MediatR | Accounting — enforced layer isolation via NetArchTest |
+| Pure DDD | Clean Architecture + MediatR | Finance — enforced layer isolation via NetArchTest |
 | Pragmatic DDD | Minimal API + EF Core | AI — direct injection, fewer abstractions |
 | No DDD | Single `Program.cs` | Translation — zero overhead for utility services |
 | Frontend | Blazor Server + MAUI Hybrid | Shared `CloudNative.Shared` component library |
@@ -256,8 +256,8 @@ All projects follow: `CloudNative.{Domain?}.{Layer?}`
 |---------|-------------|
 | `CloudNative.AppHost` | Aspire orchestrator |
 | `CloudNative.ServiceDefaults` | Shared Aspire configuration |
-| `CloudNative.AccountingService.API` | Accounting — presentation layer (Pure DDD) |
-| `CloudNative.AccountingService.Domain` | Accounting — domain layer (Pure DDD) |
+| `CloudNative.FinanceService.API` | Finance — presentation layer (Pure DDD) |
+| `CloudNative.FinanceService.Domain` | Finance — domain layer (Pure DDD) |
 | `CloudNative.AIService.API` | AI — presentation layer (Pragmatic DDD) |
 | `CloudNative.TranslationApi` | Translation — flat Minimal API (No DDD) |
 | `CloudNative.Infra.Azure` | Azure infrastructure provider |
@@ -278,7 +278,7 @@ Service control is driven by `AppHost/appsettings.json`:
 {
   "Services": {
     "EnableTranslationApi":     true,
-    "EnableAccountingService":  true,
+    "EnableFinanceService":  true,
     "EnableAIService":          true,
     "EnableInventoryService":   true,
     "EnableAgentOrchestrator":  true,
