@@ -8,6 +8,17 @@
   -->
 
   <!-- ══════════════════════════════════════════════════════
+       SOLUTION CONFIGURATIONS / ITEMS
+       ══════════════════════════════════════════════════════ -->
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="aspire.config.json" />
+    <File Path="run-apphost.ps1" />
+  </Folder>
+
+  <!-- ══════════════════════════════════════════════════════
        ORCHESTRATOR — Aspire AppHost (single entry point)
        ══════════════════════════════════════════════════════ -->
   <Folder Name="/Orchestrator/">
@@ -57,12 +68,12 @@
     <Project Path="src/Services/Translation/CloudNative.TranslationApi/CloudNative.TranslationApi.csproj" />
   </Folder>
 
-  <!-- Accounting — Pure DDD (Clean Architecture: API / Application / Domain / Infrastructure) -->
-  <Folder Name="/Services/Accounting/">
-    <Project Path="src/Services/Accounting/CloudNative.AccountingService/CloudNative.AccountingService.API/CloudNative.AccountingService.API.csproj" />
-    <Project Path="src/Services/Accounting/CloudNative.AccountingService/CloudNative.AccountingService.Application/CloudNative.AccountingService.Application.csproj" />
-    <Project Path="src/Services/Accounting/CloudNative.AccountingService/CloudNative.AccountingService.Domain/CloudNative.AccountingService.Domain.csproj" />
-    <Project Path="src/Services/Accounting/CloudNative.AccountingService/CloudNative.AccountingService.Infrastructure/CloudNative.AccountingService.Infrastructure.csproj" />
+  <!-- Finance — Pure DDD (Clean Architecture: API / Application / Domain / Infrastructure) -->
+  <Folder Name="/Services/Finance/">
+    <Project Path="src/Services/Finance/CloudNative.FinanceService/CloudNative.FinanceService.API/CloudNative.FinanceService.API.csproj" />
+    <Project Path="src/Services/Finance/CloudNative.FinanceService/CloudNative.FinanceService.Application/CloudNative.FinanceService.Application.csproj" />
+    <Project Path="src/Services/Finance/CloudNative.FinanceService/CloudNative.FinanceService.Domain/CloudNative.FinanceService.Domain.csproj" />
+    <Project Path="src/Services/Finance/CloudNative.FinanceService/CloudNative.FinanceService.Infrastructure/CloudNative.FinanceService.Infrastructure.csproj" />
   </Folder>
 
   <!-- AI/ML — Pragmatic DDD (Clean Architecture: API / Application / Domain / Infrastructure) -->

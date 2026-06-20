@@ -4,8 +4,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 var translationApi = builder.AddProject<Projects.CloudNative_TranslationApi>("translationapi")
     .WithExternalHttpEndpoints();
 
-// ── Accounting Service — Pure DDD (Clean Architecture) ────────────────────────
-var accountingApi = builder.AddProject<Projects.CloudNative_AccountingService_API>("accountingservice")
+// ── Finance Service — Pure DDD (Clean Architecture) ────────────────────────
+var financeApi = builder.AddProject<Projects.CloudNative_FinanceService_API>("financeservice")
     .WithExternalHttpEndpoints();
 
 // ── AI Service — Pragmatic DDD ────────────────────────────────────────────────
@@ -20,7 +20,7 @@ var agentOrchestrator = builder.AddProject<Projects.CloudNative_Agent_Orchestrat
 // ── Gateway (single entry point) ──────────────────────────────────────────────
 var gateway = builder.AddProject<Projects.CloudNative_Gateway>("gateway")
     .WithReference(translationApi)
-    .WithReference(accountingApi)
+    .WithReference(financeApi)
     .WithReference(aiApi)
     .WithExternalHttpEndpoints();
 

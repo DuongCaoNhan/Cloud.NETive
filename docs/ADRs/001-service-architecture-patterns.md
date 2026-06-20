@@ -6,7 +6,7 @@
 
 ## Context
 
-The Cloud.NETive solution is a distributed microservices system. During architecture review, an apparent inconsistency was identified: some services use a strict 4-project Clean Architecture decomposition (e.g., AccountingService, AIService, InventoryService), while others use a single-project structure with internal folders (e.g., WebCrawler, TranslationApi). Additionally, some MCP servers are implemented in Node.js rather than .NET.
+The Cloud.NETive solution is a distributed microservices system. During architecture review, an apparent inconsistency was identified: some services use a strict 4-project Clean Architecture decomposition (e.g., FinanceService, AIService, InventoryService), while others use a single-project structure with internal folders (e.g., WebCrawler, TranslationApi). Additionally, some MCP servers are implemented in Node.js rather than .NET.
 
 This ADR formally justifies and governs this intentional hybrid approach.
 
@@ -16,7 +16,7 @@ We adopt a **tiered architecture model** where the project decomposition strateg
 
 ### Tier 1 — Core Domain Services (4-Project Clean Architecture)
 
-**Applies to:** AccountingService, AIService, InventoryService
+**Applies to:** FinanceService, AIService, InventoryService
 
 **Structure:** `{Service}.API` / `{Service}.Application` / `{Service}.Domain` / `{Service}.Infrastructure`
 
