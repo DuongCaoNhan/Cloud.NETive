@@ -8,6 +8,17 @@
   -->
 
   <!-- ══════════════════════════════════════════════════════
+       SOLUTION CONFIGURATIONS / ITEMS
+       ══════════════════════════════════════════════════════ -->
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="aspire.config.json" />
+    <File Path="run-apphost.ps1" />
+  </Folder>
+
+  <!-- ══════════════════════════════════════════════════════
        ORCHESTRATOR — Aspire AppHost (single entry point)
        ══════════════════════════════════════════════════════ -->
   <Folder Name="/Orchestrator/">
