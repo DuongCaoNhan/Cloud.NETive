@@ -1,6 +1,6 @@
 # Cloud.NETive
 
-A production-ready **.NET 10 + .NET Aspire 13** solution template demonstrating three levels of **Domain-Driven Design** across cloud-native microservices — from zero layers to strict Clean Architecture.
+A production-ready **.NET 10 + .NET Aspire 17** solution template demonstrating three levels of **Domain-Driven Design** across cloud-native microservices — from zero layers to strict Clean Architecture.
 
 ---
 
@@ -193,7 +193,7 @@ API/
 
 | Layer | Technology | Notes |
 |-------|-----------|-------|
-| Orchestration | .NET Aspire 13 | Service discovery, dashboard, health monitoring |
+| Orchestration | .NET Aspire 17 | Service discovery, dashboard, health monitoring |
 | API Gateway | YARP | Single ingress, routes to all downstream services |
 | Pure DDD | Clean Architecture + MediatR | Finance — enforced layer isolation via NetArchTest |
 | Pragmatic DDD | Minimal API + EF Core | AI — direct injection, fewer abstractions |
@@ -211,7 +211,7 @@ API/
 | Concern | Technology |
 |---------|-----------|
 | Runtime | .NET 10 |
-| Orchestration | .NET Aspire 13 |
+| Orchestration | .NET Aspire 17 |
 | Web UI | Blazor Server |
 | Mobile / Desktop | MAUI Blazor Hybrid |
 | API Gateway | YARP |

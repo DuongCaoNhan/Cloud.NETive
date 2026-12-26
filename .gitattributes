@@ -1,0 +1,30 @@
+# Every text file is LF, in the repository and in every working tree, whatever core.autocrlf says.
+* text=auto eol=lf
+
+# cmd.exe misreads `goto` and labels in an LF batch file, so these stay CRLF in the working tree.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# A CRLF shell script fails on its first line, also in a git hook, which has no .sh extension.
+*.sh text eol=lf
+tools/ops/security/git-hooks/pre-commit text eol=lf
+
+# Never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.pfx binary
+*.snk binary
+*.dll binary
+*.exe binary
