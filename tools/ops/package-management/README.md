@@ -89,11 +89,11 @@ Key packages pinned in `CloudNative.ServiceDefaults.csproj`:
 
 | Package | Version |
 |---------|---------|
-| `OpenTelemetry.Extensions.Hosting` | 1.15.3 |
-| `OpenTelemetry.Exporter.OpenTelemetryProtocol` | 1.15.3 |
-| `OpenTelemetry.Instrumentation.AspNetCore` | 1.15.2 |
-| `OpenTelemetry.Instrumentation.Http` | 1.15.1 |
-| `OpenTelemetry.Instrumentation.Runtime` | 1.15.1 |
+| `OpenTelemetry.Extensions.Hosting` | 1.22.0 |
+| `OpenTelemetry.Exporter.OpenTelemetryProtocol` | 1.22.0 |
+| `OpenTelemetry.Instrumentation.AspNetCore` | 1.22.0 |
+| `OpenTelemetry.Instrumentation.Http` | 1.22.0 |
+| `OpenTelemetry.Instrumentation.Runtime` | 1.22.0 |
 | `Serilog.AspNetCore` | 10.0.0 |
 | `Swashbuckle.AspNetCore` | 10.0.1 |
 | `Aspire.Microsoft.EntityFrameworkCore.SqlServer` | 13.1.1 |

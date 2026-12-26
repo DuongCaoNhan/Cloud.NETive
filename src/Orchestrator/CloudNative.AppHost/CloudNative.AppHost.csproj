@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.3.0">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
@@ -7,11 +7,19 @@
     <IsAspireHost>true</IsAspireHost>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\Apps\CloudNative.Web\CloudNative.Web.csproj" />
     <ProjectReference Include="..\..\Gateways\CloudNative.Gateway\CloudNative.Gateway.csproj" />
     <ProjectReference Include="..\..\Services\Translation\CloudNative.TranslationApi\CloudNative.TranslationApi.csproj" />
     <ProjectReference Include="..\..\Services\Finance\CloudNative.FinanceService\CloudNative.FinanceService.API\CloudNative.FinanceService.API.csproj" />
     <ProjectReference Include="..\..\Services\AI\CloudNative.AIService\CloudNative.AIService.API\CloudNative.AIService.API.csproj" />
     <ProjectReference Include="..\..\Agents\CloudNative.Agent.Orchestrator\CloudNative.Agent.Orchestrator.csproj" />
+  </ItemGroup>
+  <!-- The defaults the obsolete Aspire.AppHost.Sdk set (ASPIRE012): each project becomes a resource with a generated
+       Projects.* type, and its assembly and packages stay out of the AppHost. Must follow every ProjectReference Include. -->
+  <ItemGroup>
+    <ProjectReference Update="@(ProjectReference)" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" ExcludeAssets="all" Private="false" />
   </ItemGroup>
 </Project>

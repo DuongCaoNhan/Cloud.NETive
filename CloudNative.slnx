@@ -2,7 +2,7 @@
   <!--
     CloudNative.slnx
     Format  : .slnx (lightweight XML solution, Visual Studio 17.x+)
-    Platform: .NET 10 | .NET Aspire 9.5.0
+    Platform: .NET 10 | .NET Aspire 17
     Projects: 44 stub .csproj files — CloudNative template structure
     Note    : Paths are relative to this solution file (Template/)
   -->
@@ -82,6 +82,14 @@
     <Project Path="src/Services/AI/CloudNative.AIService/CloudNative.AIService.Application/CloudNative.AIService.Application.csproj" />
     <Project Path="src/Services/AI/CloudNative.AIService/CloudNative.AIService.Domain/CloudNative.AIService.Domain.csproj" />
     <Project Path="src/Services/AI/CloudNative.AIService/CloudNative.AIService.Infrastructure/CloudNative.AIService.Infrastructure.csproj" />
+  </Folder>
+
+  <!-- Inventory — Clean Architecture skeleton (not started by the AppHost yet) -->
+  <Folder Name="/Services/Inventory/">
+    <Project Path="src/Services/Inventory/CloudNative.InventoryService/CloudNative.InventoryService.API/CloudNative.InventoryService.API.csproj" />
+    <Project Path="src/Services/Inventory/CloudNative.InventoryService/CloudNative.InventoryService.Application/CloudNative.InventoryService.Application.csproj" />
+    <Project Path="src/Services/Inventory/CloudNative.InventoryService/CloudNative.InventoryService.Domain/CloudNative.InventoryService.Domain.csproj" />
+    <Project Path="src/Services/Inventory/CloudNative.InventoryService/CloudNative.InventoryService.Infrastructure/CloudNative.InventoryService.Infrastructure.csproj" />
   </Folder>
 
   <!-- ══════════════════════════════════════════════════════
